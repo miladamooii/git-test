@@ -11,8 +11,13 @@ import mainStyles from "./app/assets/styles/main.css";
 
 import { App } from "./app/App.js";
 import { initWatchlist } from "./app/helpers/watchlist.js";
+import { initScrollRestoration } from "./app/helpers/scroll_restoration.js";
 
 initWatchlist();
+
+// Registered before App's own hashchange listener so the outgoing route's
+// scroll position is captured while its content is still in the DOM.
+initScrollRestoration();
 
 document.addEventListener("DOMContentLoaded", App);
 window.addEventListener("hashchange", App);

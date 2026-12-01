@@ -18,9 +18,13 @@ export function  SwiperConfiguration() {
           });
      },
      imageIsLoad = (selector) => {
-          const $image = document.querySelector(`.${selector} .card img`);
+          const $section = document.querySelector(`.${selector}`),
+               $image = $section && $section.querySelector(".card img");
 
-          if( $image.complete && $image.naturalHeight !== 0 ) {
+          // The slider's section left the page (route changed) - stop polling.
+          if(!$section) return;
+
+          if( $image && $image.complete && $image.naturalHeight !== 0 ) {
                fitSliderArrows();
                fitExploreAllCard();
           }

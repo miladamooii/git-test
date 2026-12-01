@@ -5,7 +5,8 @@ import { RequestError } from "../components/RequestError.js";
 
 let scrollListener = null,
      isLoading = false,
-     hasFailed = false;
+     hasFailed = false,
+     pendingRestore = null;
 
 function setSpinner(visible) {
      const $spinner = document.getElementById("results-spin-loader");
@@ -69,8 +70,53 @@ async function fetchPage(page) {
           if(currentHash === location.hash && ok) api.page = page;
           return ok;
      } finally {
-          setSpinner(false);
+          if(currentHash === location.hash) setSpinner(false);
      }
+}
+
+async function loadOnePage() {
+     const requestHash = location.hash;
+
+     isLoading = true;
+
+     try {
+          await fetchPage(api.page + 1);
+     } catch (error) {
+          // fetchPage surfaces failures as inline retry messages
+     } finally {
+          // A route change already reset the flag for the new view; only
+          // clear it if we're still on the route this load belongs to.
+          if(requestHash === location.hash) isLoading = false;
+     }
+}
+
+function canReach(offset) {
+     const { scrollHeight, clientHeight } = document.documentElement;
+
+     return scrollHeight - clientHeight >= offset;
+}
+
+// Keeps loading pages after a scroll restore until the saved offset is
+// reachable, capped at the page the user had loaded before leaving the route.
+async function resumeRestore() {
+     if(!pendingRestore || isLoading || hasFailed) return;
+
+     const { offset, savedPage, jump } = pendingRestore;
+
+     if(canReach(offset)) {
+          pendingRestore = null;
+          jump(offset);
+          return;
+     }
+
+     if(!api.infinite_url || api.page >= savedPage || api.page >= api.total_pages) {
+          // Cap reached: stay where the restore clamped us (best effort).
+          pendingRestore = null;
+          return;
+     }
+
+     await loadOnePage();
+     await resumeRestore();
 }
 
 function loadNextPage() {
@@ -78,10 +124,12 @@ function loadNextPage() {
      if(api.page >= api.total_pages) return;
      if(!document.querySelector(".results__items")) return;
 
-     const page = api.page + 1;
+     loadOnePage().then(resumeRestore);
+}
 
-     isLoading = true;
-     fetchPage(page).finally(() => isLoading = false);
+export function requestRestore(offset, savedPage, jump) {
+     pendingRestore = { offset, savedPage, jump };
+     resumeRestore();
 }
 
 function handleScroll() {
@@ -107,6 +155,7 @@ export function resetInfiniteScroll() {
      scrollListener = null;
      isLoading = false;
      hasFailed = false;
+     pendingRestore = null;
      clearError();
      setSpinner(false);
 }

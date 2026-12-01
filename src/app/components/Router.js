@@ -9,6 +9,7 @@ import genresList from "../helpers/genresList";
 import { infiniteScroll, resetInfiniteScroll } from "../helpers/infinite_scroll";
 import { showLoadingState } from "../helpers/loading_state.js";
 import { getWatchlist, syncWatchlistUI } from "../helpers/watchlist.js";
+import { restoreScroll } from "../helpers/scroll_restoration.js";
 
 //components
 import { Header } from "./Header";
@@ -23,7 +24,6 @@ import { PersonDetailsSection } from "./PersonDetailsSection.js";
 import { PageNotFound } from "./PageNotFound";
 
 export async function Router() {
-     window.scrollTo(0,0)
      api.page = 1;
      resetInfiniteScroll();
 
@@ -390,4 +390,5 @@ export async function Router() {
 
      syncWatchlistUI();
      d.querySelector(".loader-container").style.display = "none";
+     restoreScroll();
 }

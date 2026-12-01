@@ -11,6 +11,7 @@ A responsive Single Page Application (SPA) for discovering and exploring movies,
 - **Loading Feedback & Error Recovery:** Skeleton placeholders while data loads, plus inline retry messages for failed or slow requests, including infinite scroll and genre filters.
 - **Dynamic Content:** Browse and display movie data dynamically without reloading the page.
 - **Single Page Navigation:** Navigate between different views without full-page refreshes.
+- **Scroll Restoration & Back to Top:** Revisiting a page resumes your previous scroll position (auto-loading infinite-scroll pages when needed), with a floating back-to-top button.
 - **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
 - **Interactive UI:** Smooth user interactions and dynamic page updates.
 
