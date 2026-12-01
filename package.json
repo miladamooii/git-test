@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "webpack --mode development",
     "build": "webpack --mode production",
+    "build:pages": "webpack --mode production && node scripts/copy-to-root.js",
     "start": "webpack serve --mode development --open"
   },
   "author": "",
