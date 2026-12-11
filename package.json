@@ -30,5 +30,13 @@
   "dependencies": {
     "@babel/runtime": "^7.13.10",
     "swiper": "^6.5.4"
+  },
+  "allowScripts": {
+    "cwebp-bin@5.1.0": true,
+    "gifsicle@5.2.0": true,
+    "mozjpeg@7.0.0": true,
+    "optipng-bin@7.0.0": true,
+    "pngquant-bin@6.0.0": true,
+    "swiper@6.5.4": true
   }
 }

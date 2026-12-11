@@ -18,7 +18,7 @@ export async function Header(props) {
 
      await ajax({
           url: `${api.MOVIE}/${props.id}/videos`,
-          cbSuccess: (data) => trailerKey = data.results[0].key
+          cbSuccess: (data) => trailerKey = data?.results?.[0]?.key
      })
 
      $header.classList.add("header");
