@@ -1,17 +1,11 @@
-import 'swiper/swiper-bundle.css';
-import Swiper, { Navigation, Pagination } from 'swiper/core';
-Swiper.use([Navigation, Pagination]);
-import swiperCustomization from "./app/assets/styles/swiper_customization.css";
-
-import starFill from "./app/assets/resources/star-fill.png";
-import starFrame from "./app/assets/resources/star-frame.png";
-
-import resetStyles from "./app/assets/styles/reset.css";
-import mainStyles from "./app/assets/styles/main.css";
+import "swiper/swiper-bundle.css";
+import "./app/styles/swiper-customization.css";
+import "./app/styles/reset.css";
+import "./app/styles/main.css";
 
 import { App } from "./app/App.js";
-import { initWatchlist } from "./app/helpers/watchlist.js";
-import { initScrollRestoration } from "./app/helpers/scroll_restoration.js";
+import { initWatchlist } from "./app/services/watchlist.js";
+import { initScrollRestoration } from "./app/services/scrollRestoration.js";
 
 initWatchlist();
 
@@ -21,7 +15,3 @@ initScrollRestoration();
 
 document.addEventListener("DOMContentLoaded", App);
 window.addEventListener("hashchange", App);
-
-function login() {
-  return true;
-}

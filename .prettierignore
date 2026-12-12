@@ -1,0 +1,8 @@
+# build output
+/dist
+/index.js
+/index.css
+/index.html
+/assets
+node_modules
+package-lock.json

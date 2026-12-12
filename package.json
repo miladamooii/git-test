@@ -7,7 +7,9 @@
     "dev": "webpack --mode development",
     "build": "webpack --mode production",
     "build:pages": "webpack --mode production && node scripts/copy-to-root.js",
-    "start": "webpack serve --mode development --open"
+    "start": "webpack serve --mode development --open",
+    "format": "prettier --write \"src/**/*.{js,css,html}\"",
+    "format:check": "prettier --check \"src/**/*.{js,css,html}\""
   },
   "author": "",
   "license": "ISC",
@@ -23,6 +25,7 @@
     "image-webpack-loader": "^7.0.1",
     "mini-css-extract-plugin": "^1.4.0",
     "postcss": "^8.4.49",
+    "prettier": "^3.10.2",
     "webpack": "^5.113.0",
     "webpack-cli": "^4.10.0",
     "webpack-dev-server": "^3.11.2"

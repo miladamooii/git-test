@@ -50,7 +50,7 @@ module.exports = {
           new HtmlWebpackPlugin({
                template: "./src/index.html",
                filename: "./index.html",
-               favicon: "./src/app/assets/resources/favicon.ico"
+               favicon: "./src/app/assets/favicon.ico"
           }), 
           new MiniCssExtractPlugin({
               insert: 'title',
