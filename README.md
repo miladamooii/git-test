@@ -20,45 +20,82 @@ A responsive Single Page Application (SPA) for discovering and exploring movies,
 - HTML5
 - CSS3
 - JavaScript (Vanilla JS)
-- REST API
+- REST API (TMDb)
+- Webpack + Babel
+- Prettier
 
 ## Getting Started
-
-Follow these steps to run the project locally.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/miladamooii/movie-app.git
+git clone https://github.com/miladamooii/git-test.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the project folder
 
 ```bash
-cd movie-app
+cd git-test
 ```
 
-### 3. Run the application
+### 3. Install the dependencies
 
-Open `index.html` in your browser, or use the **Live Server** extension in VS Code.
+```bash
+npm install
+```
+
+### 4. Run the application
+
+```bash
+npm start
+```
+
+This opens the dev server with live rebuilds. The repository also ships with a
+pre-built version at the repo root (`index.html`), so you can open that file
+directly (or through any static server) without building anything.
+
+## Scripts
+
+| Command                | What it does                                              |
+| ---------------------- | --------------------------------------------------------- |
+| `npm start`            | Dev server with live reload (`webpack serve`)             |
+| `npm run dev`          | One-off development build                                 |
+| `npm run build`        | Production build into `dist/`                             |
+| `npm run build:pages`  | Production build, then copy it to the repo root for Pages |
+| `npm run format`       | Format the source with Prettier                           |
+| `npm run format:check` | Verify the source is formatted                            |
 
 ## Project Structure
 
 ```text
-movie-app/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── app.js
-├── assets/
-│   └── images/
-└── README.md
+src/
+├── index.js                  # entry point: styles, bootstrapping
+├── index.html                # HTML template
+└── app/
+    ├── App.js                # rebuilds the page shell on every route change
+    ├── api/                  # TMDb endpoints, API key and fetch wrapper
+    ├── router/
+    │   ├── Router.js         # hash -> route table, page lifecycle
+    │   └── routes/           # one file per view (home, movie, genre, ...)
+    ├── components/
+    │   ├── layout/           # Nav, Footer, Main, BackToTop
+    │   ├── ui/               # loaders, errors, section titles, 404
+    │   ├── cards/            # movie poster and cast cards
+    │   ├── modals/           # trailer and image lightboxes
+    │   ├── home/             # sliders and the genre filter
+    │   ├── movie/            # movie detail view
+    │   ├── person/           # person detail view
+    │   ├── results/          # infinite result grids
+    │   └── search/           # search overlay
+    ├── services/             # watchlist, infinite scroll, scroll, loading state
+    ├── utils/                # formatting, slugs, html escaping, swiper setup
+    ├── styles/               # global stylesheets
+    └── assets/               # images and favicon
 ```
 
-## Future Improvements
+## Contributing
 
-- Add dark/light theme support.
+Run `npm run format` before committing so the code style stays consistent.
 
 ---
 
